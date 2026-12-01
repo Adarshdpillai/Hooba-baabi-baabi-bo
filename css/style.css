@@ -1,0 +1,321 @@
+/* Base typography & smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  background-color: #080d0c;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.1), transparent 42%),
+    radial-gradient(circle at 80% 30%, rgba(245, 158, 11, 0.08), transparent 45%);
+}
+
+.arcade-font {
+  font-family: "Bungee", Impact, sans-serif;
+  letter-spacing: 0.6px;
+}
+
+/* Navbar & Footer */
+.jca-navbar,
+.jca-footer {
+  background-color: rgba(7, 11, 10, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.bg-jade {
+  background-color: #10b981 !important;
+  color: #07120e !important;
+}
+
+/* HD Hero Banner & Crisp SVG Crest */
+.hero-banner {
+  background: radial-gradient(circle at top, #153c2e 0%, #0e1a17 58%, #070b0a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-crest {
+  width: 82px;
+  height: 82px;
+  filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.45));
+  animation: floatCrest 3.2s ease-in-out infinite;
+}
+
+.talisman-svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes floatCrest {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hero-title {
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.78);
+}
+
+.talisman-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.13);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: #fde68a;
+}
+
+/* Panels & Cards */
+.jca-panel {
+  background-color: #101916;
+}
+
+.jca-control-bar,
+.jca-list-item {
+  background-color: #0c1412 !important;
+}
+
+/* Fighter selection cards */
+.fighter-option {
+  cursor: pointer;
+  border: 2px solid #24352f;
+  border-radius: 10px;
+  padding: 12px;
+  background: linear-gradient(160deg, #162420 0%, #0e1714 100%);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+  height: 100%;
+}
+
+.fighter-option:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+}
+
+.fighter-option.selected-p1 {
+  border-color: #ffc107;
+  background: linear-gradient(160deg, #2b2511 0%, #161309 100%);
+  box-shadow: 0 0 16px rgba(255, 193, 7, 0.4);
+}
+
+.fighter-option.selected-cpu {
+  border-color: #dc3545;
+  background: linear-gradient(160deg, #2e1419 0%, #180b0d 100%);
+  box-shadow: 0 0 16px rgba(220, 53, 69, 0.4);
+}
+
+.fighter-portrait-canvas {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: #0b1110;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+}
+
+.hud-portrait {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  background: #0a100e;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+.stat-mini {
+  font-size: 0.68rem;
+  color: #a7f3d0;
+}
+
+/* Arena & HiDPI Canvas */
+.arena-wrapper {
+  background: linear-gradient(180deg, #121e1a 0%, #080c0b 100%);
+}
+
+#fightCanvas {
+  display: block;
+  background-color: #101815;
+  aspect-ratio: 1280 / 600;
+  max-height: 540px;
+  touch-action: none;
+}
+
+/* Seamless Fullscreen & Mobile Pseudo-Fullscreen Mode */
+body.no-scroll {
+  overflow: hidden !important;
+}
+
+#arenaWrapper:fullscreen,
+#arenaWrapper.arena-pseudo-fullscreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100vw;
+  height: 100dvh;
+  padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: #070b0a;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+#arenaWrapper.arena-pseudo-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+}
+
+#arenaWrapper:fullscreen .canvas-stage-frame,
+#arenaWrapper.arena-pseudo-fullscreen .canvas-stage-frame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#arenaWrapper:fullscreen #fightCanvas,
+#arenaWrapper.arena-pseudo-fullscreen #fightCanvas {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto !important;
+  height: 100% !important;
+  object-fit: contain;
+}
+
+/* Pause / Result Overlay */
+.arena-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 10, 8, 0.7);
+  backdrop-filter: blur(4px);
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.overlay-card {
+  background: rgba(11, 18, 15, 0.94);
+  max-width: 460px;
+  width: 100%;
+}
+
+/* Touch / Click Gamepad Layout (Desktop & Mobile) */
+.touch-gamepad {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-dpad,
+.touch-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  min-width: 84px;
+  min-height: 46px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  transition: transform 0.06s ease, filter 0.06s ease;
+}
+
+.ctrl-btn:active,
+.ctrl-btn.is-pressed {
+  transform: scale(0.93);
+  filter: brightness(1.2);
+}
+
+/* Mobile Portrait Optimizations */
+@media (max-width: 576px) {
+  .navbar-brand {
+    font-size: 1rem !important;
+  }
+
+  .fighter-portrait-canvas {
+    width: 46px;
+    height: 46px;
+  }
+
+  .hud-bar {
+    font-size: 0.78rem;
+  }
+
+  #timerDisplay {
+    font-size: 1.45rem !important;
+  }
+
+  .touch-gamepad {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .touch-dpad,
+  .touch-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .ctrl-dpad {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 50px;
+    padding: 0.45rem 0.25rem;
+    font-size: 1.15rem;
+  }
+
+  .ctrl-act {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 52px;
+    padding: 0.45rem 0.35rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Mobile Landscape Optimizations */
+@media (max-height: 540px) and (orientation: landscape) {
+  #fightCanvas {
+    max-height: 58dvh;
+  }
+
+  .ctrl-btn {
+    min-width: 56px;
+    min-height: 42px;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Ready glow for Super button */
+#superTouchBtn:not(:disabled) {
+  animation: chiPulse 1s infinite alternate;
+}
+
+@keyframes chiPulse {
+  from {
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+  }
+  to {
+    box-shadow: 0 0 22px rgba(250, 204, 21, 1);
+  }
+}
